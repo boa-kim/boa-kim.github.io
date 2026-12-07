@@ -239,16 +239,15 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .markeat-logo { display: grid; place-items: center; }
 /* Center the wide artwork within the viewport on every screen size. */
 .project-page main > .greating-story + .gallery,
-.project-page main > .project-lead:has(> .art.calic-bagel, > .markeat-logo) {
+.project-page main > .project-lead:has(> .art.calic-bagel) {
   width: var(--wide-media-width);
   margin-inline: calc((100% - var(--wide-media-width)) / 2);
 }
-.project-page main > .project-lead:has(> .art.calic-bagel, > .markeat-logo) { padding-inline: 0; }
-/* Expand only the green field. Keep the original height and centered wordmark. */
+.project-page main > .project-lead:has(> .art.calic-bagel) { padding-inline: 0; }
+/* Preserve the centered wordmark at its original display size. */
 .project-page main:has(.markeat-logo) { container-type: inline-size; }
-.project-page main > .project-lead:has(> .markeat-logo),
-.project-page .project-lead > .markeat-logo { background: #00853f; }
 .project-page .project-lead > .markeat-logo {
+  background: transparent;
   --original-inner-width: calc(100cqw * var(--detail-scale) - 2 * var(--base-inline-pad));
   width: calc((var(--original-inner-width) - var(--base-column-gap)) / 2);
 }
