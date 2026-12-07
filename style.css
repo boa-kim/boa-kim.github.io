@@ -89,7 +89,7 @@ header:has(+main .typehero),.typehero{background:var(--portfolio-black);color:#f
   text-align-last: start;
 }
 .story + .gallery > figure:only-child { grid-column: -2 / -1; }
-main:has(> .egg-project-grid) {
+.egg-project-grid {
   --egg-grid-width: calc(min(100%, 1128px) * var(--media-scale));
 }
 .egg-project-grid {
@@ -101,7 +101,7 @@ main:has(> .egg-project-grid) {
 }
 .egg-discipline { min-width: 0; }
 @media (max-width: 700px) {
-  main:has(> .egg-project-grid) {
+  .egg-project-grid {
     --egg-grid-width: calc(min(100%, 540px) * var(--media-scale));
   }
   .egg-project-grid { grid-template-columns: minmax(0, 1fr); }
@@ -113,8 +113,21 @@ main:has(> .egg-project-grid) {
   font: 500 clamp(1rem, 1.9vw, 2.1rem)/1.03 var(--ui);
   letter-spacing: -.055em;
 }
+/* Frame the seven posters at the proportions of the original sandwich poster. */
+#poster-design .poster-track img {
+  width: calc(100% * 657 / 935 * 4 / 3);
+  margin-inline: auto;
+  object-fit: cover;
+}
+#poster-design img[src="/assets/holiday-cheer-offer.webp"] { object-position: center bottom; }
+#poster-design img[src="/assets/anaheim-hills-mornings.webp"] { object-position: 43% center; }
 /* Make the store and merchandise photos fill the same 3:4 slide. */
 :is(#store-design, #merchandise-design) .poster-track img { object-fit: cover; }
+#store-design figure:has(> img[src="/assets/store-exterior.webp"]) { overflow: hidden; }
+#store-design img[src="/assets/store-exterior.webp"] {
+  transform: scale(1.4);
+  transform-origin: 51% 57%;
+}
 /* Keep the corrected storefront level and its edges outside the frame. */
 #store-design figure:has(img[src="/assets/store-entry.webp"]) { container-type: inline-size; overflow: hidden; }
 #store-design img[src="/assets/store-entry.webp"] {
@@ -126,20 +139,23 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 }
 /* Space complete gallery items, including slideshows and interactive previews. */
 .project-page {
-  --media-growth: 1.1;
+  --cover-growth: 1.1;
+  --gallery-enlargement: 1.2;
+  --gallery-edge-space: clamp(1rem, 2vw, 2rem);
+}
+.project-page main > :is(.gallery, .editorial-pair, .egg-project-grid, .project-lead) {
+  --media-growth: calc(var(--cover-growth) * var(--gallery-enlargement));
   --media-scale: calc(var(--detail-scale) * var(--media-growth));
-  --wide-media-width: min(calc(100% * var(--media-growth)), calc(100% + 2 * var(--gut)));
+  --wide-media-width: min(calc(100% * var(--cover-growth)), calc(100% + 2 * var(--gut)));
   --base-column-gap: clamp(1.75rem, 4.5vw, 4.5rem);
   --gallery-column-gap: calc(var(--base-column-gap) * var(--media-growth));
   --gallery-row-gap: calc(clamp(3.5rem, 6.5vw, 6rem) * 1.2);
-  --gallery-edge-space: clamp(1rem, 2vw, 2rem);
   --base-inline-pad: clamp(.25rem, .65vw, .75rem);
   --gallery-inline-pad: calc(var(--base-inline-pad) * var(--media-growth));
-}
-.project-page main > :is(.gallery, .editorial-pair, .egg-project-grid, .project-lead) {
   gap: var(--gallery-row-gap) var(--gallery-column-gap);
   padding-inline: var(--gallery-inline-pad);
 }
+.project-page main > .project-lead { --media-growth: var(--cover-growth); }
 .project-page .casehead + div { margin-block: var(--gallery-edge-space); }
 .project-page .story + :is(.gallery, .editorial-pair) { padding-block-start: var(--gallery-edge-space); }
 .project-page main > .gallery { padding-block-end: var(--gallery-edge-space); }
@@ -192,18 +208,29 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 }
 /* Give the packaging photograph and the full-width illustration the same visible height. */
 .project-page main > .greating-story + .gallery {
-  grid-template-columns: minmax(0, 631fr) minmax(0, 1536fr);
+  /* The enlarged pair exceeds the viewport in one row. Keep each piece centered and at equal height. */
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-inline: calc(var(--base-inline-pad) * var(--cover-growth));
   container-type: inline-size;
+  --pair-available: calc(100cqw - var(--base-column-gap) * var(--cover-growth));
+}
+.project-page .greating-story + .gallery > figure:first-child {
+  width: calc(var(--pair-available) * 631 / 2167 * var(--gallery-enlargement));
+}
+.project-page .greating-story + .gallery > figure:last-child {
+  width: calc(var(--pair-available) * 1536 / 2167 * var(--gallery-enlargement));
 }
 .project-page .greating-story + .gallery > figure:last-child > img {
   aspect-ratio: 2048 / 631;
 }
 @media (max-width: 700px) {
-  .project-page main > .greating-story + .gallery { grid-template-columns: minmax(0, 1fr); }
-  .greating-story + .gallery > figure:first-child { width: calc(100% * var(--detail-scale)); margin-inline: auto; }
-  .greating-story + .gallery > figure:last-child { overflow-x: auto; }
+  .project-page .greating-story + .gallery > figure:first-child {
+    width: calc(100% * var(--detail-scale) * var(--gallery-enlargement));
+  }
+  .project-page .greating-story + .gallery > figure:last-child { width: 100%; overflow-x: auto; }
   .project-page .greating-story + .gallery > figure:last-child > img {
-    width: calc(100cqw * var(--detail-scale) * 3 / 4 * 2048 / 631);
+    width: calc(100cqw * var(--detail-scale) * var(--gallery-enlargement) * 3 / 4 * 2048 / 631);
     max-width: none;
   }
 }
