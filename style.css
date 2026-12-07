@@ -90,7 +90,7 @@ header:has(+main .typehero),.typehero{background:var(--portfolio-black);color:#f
 }
 .story + .gallery > figure:only-child { grid-column: -2 / -1; }
 main:has(> .egg-project-grid) {
-  --egg-grid-width: calc(min(100%, 1128px) * var(--detail-scale));
+  --egg-grid-width: calc(min(100%, 1128px) * var(--media-scale));
 }
 .egg-project-grid {
   display: grid;
@@ -102,7 +102,7 @@ main:has(> .egg-project-grid) {
 .egg-discipline { min-width: 0; }
 @media (max-width: 700px) {
   main:has(> .egg-project-grid) {
-    --egg-grid-width: calc(min(100%, 540px) * var(--detail-scale));
+    --egg-grid-width: calc(min(100%, 540px) * var(--media-scale));
   }
   .egg-project-grid { grid-template-columns: minmax(0, 1fr); }
 }
@@ -119,15 +119,20 @@ main:has(> .egg-project-grid) {
   transform: scale(.96) perspective(100cqw) rotateY(-2.36deg) skewY(-1.14deg);
 }
 main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
-  width: calc(100% * var(--detail-scale));
+  width: calc(100% * var(--media-scale));
   margin-inline: auto;
 }
 /* Space complete gallery items, including slideshows and interactive previews. */
 .project-page {
-  --gallery-column-gap: clamp(1.75rem, 4.5vw, 4.5rem);
-  --gallery-row-gap: clamp(3.5rem, 6.5vw, 6rem);
+  --media-growth: 1.1;
+  --media-scale: calc(var(--detail-scale) * var(--media-growth));
+  --wide-media-width: min(calc(100% * var(--media-growth)), calc(100% + 2 * var(--gut)));
+  --base-column-gap: clamp(1.75rem, 4.5vw, 4.5rem);
+  --gallery-column-gap: calc(var(--base-column-gap) * var(--media-growth));
+  --gallery-row-gap: calc(clamp(3.5rem, 6.5vw, 6rem) * 1.2);
   --gallery-edge-space: clamp(1rem, 2vw, 2rem);
-  --gallery-inline-pad: clamp(.25rem, .65vw, .75rem);
+  --base-inline-pad: clamp(.25rem, .65vw, .75rem);
+  --gallery-inline-pad: calc(var(--base-inline-pad) * var(--media-growth));
 }
 .project-page main > :is(.gallery, .editorial-pair, .egg-project-grid, .project-lead) {
   gap: var(--gallery-row-gap) var(--gallery-column-gap);
@@ -144,7 +149,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 }
 .editorial-pair + .gallery { margin-top: var(--gallery-row-gap); }
 .project-page main:has(> .editorial-pair) > :is(.editorial-pair, .gallery) {
-  column-gap: calc(var(--gallery-column-gap) + clamp(8px, 1vw, 16px));
+  column-gap: calc(var(--gallery-column-gap) + clamp(8px, 1vw, 16px) * var(--media-growth));
 }
 /* The first and third pieces already have the photographed backdrop. */
 .project-page :is(.editorial-pair, .editorial-pair ~ .gallery) > figure:first-child > img {
@@ -164,7 +169,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .project-page main:has(.editorial-pair, .vezzly-gallery) { --project-media-ratio: 3 / 2; }
 .project-page main:has(.almg-details) { --project-media-ratio: 16 / 9; }
 .project-page main:has(> .calic-bagel-story) { --project-media-ratio: 16 / 9; }
-.project-page main:has(> .calic-bagel-story, > .kitchen-gallery) { --artwork-margin: #383838; }
+.project-page main:has(> .calic-bagel-story), .kitchen-gallery { --artwork-margin: #383838; }
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
 .project-page :is(.editorial-pair, .gallery) { align-items: start; }
 .project-page :is(.gallery > img, .gallery > figure > img, .editorial-pair img, .guide-overview img, .almg-board img, .vezzly-photo img, .calic-social),
@@ -181,7 +186,6 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 }
 /* Give the packaging photograph and the full-width illustration the same visible height. */
 .project-page main > .greating-story + .gallery {
-  width: 100%;
   grid-template-columns: minmax(0, 631fr) minmax(0, 1536fr);
   container-type: inline-size;
 }
@@ -212,12 +216,13 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .project-lead > div > img { max-width: 90%; max-height: 90%; object-fit: contain; }
 .project-lead > .art > img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
 @media (max-width: 700px) { .project-page .project-lead > div { width: 100%; } }
-.kitchen-logo {
+.project-page .project-lead > .kitchen-logo {
+  background: transparent;
   display: grid;
   place-items: center;
 }
 .kitchen-logo img {
-  width: calc(clamp(148px, 20vw, 240px) * var(--detail-scale) * 1.2);
+  width: calc(clamp(148px, 20vw, 240px) * var(--media-scale) * 1.2);
   height: auto;
 }
 .almg-logo {
@@ -227,29 +232,32 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 }
 .almg-logo img {
   display: block;
-  width: min(100%, 341px);
+  width: min(100%, calc(341px * var(--media-growth)));
   height: auto;
 }
 .vezzly-logo,
 .markeat-logo { display: grid; place-items: center; }
-/* Extend the green field while leaving the wordmark and its height in place. */
+/* Center the wide artwork within the viewport on every screen size. */
+.project-page main > .greating-story + .gallery,
+.project-page main > .project-lead:has(> .art.calic-bagel, > .markeat-logo) {
+  width: var(--wide-media-width);
+  margin-inline: calc((100% - var(--wide-media-width)) / 2);
+}
+.project-page main > .project-lead:has(> .art.calic-bagel, > .markeat-logo) { padding-inline: 0; }
+/* Expand only the green field. Keep the original height and centered wordmark. */
+.project-page main:has(.markeat-logo) { container-type: inline-size; }
 .project-page main > .project-lead:has(> .markeat-logo),
 .project-page .project-lead > .markeat-logo { background: #00853f; }
-@media (max-width: 700px) {
-  .project-page main > .project-lead:has(> .markeat-logo) {
-    --band-extension: clamp(16px, 5vw, 32px);
-    width: calc(100% * var(--detail-scale) + 2 * var(--band-extension));
-    padding-inline: calc(var(--gallery-inline-pad) + var(--band-extension));
-  }
+.project-page .project-lead > .markeat-logo {
+  --original-inner-width: calc(100cqw * var(--detail-scale) - 2 * var(--base-inline-pad));
+  width: calc((var(--original-inner-width) - var(--base-column-gap)) / 2);
 }
-/* The original poster occupied the full project content width at 16:9. */
-.project-page main > .project-lead:has(> .art.calic-bagel) {
-  width: 100%;
-  padding-inline: 0;
+@media (max-width: 700px) {
+  .project-page .project-lead > .markeat-logo { width: var(--original-inner-width); }
 }
 .project-page .project-lead > .art.calic-bagel { width: 100%; background-color: var(--artwork-margin); }
 .markeat-logo img { display: block; width: min(72%, calc(360px * var(--detail-scale))); height: auto; }
-.vezzly-logo img { width: min(72%, calc(300px * var(--detail-scale))); height: auto; }
+.vezzly-logo img { width: min(72%, calc(300px * var(--media-scale))); height: auto; }
 body:has(main > :is(.casehead, .vortex-track)),
 main:has(> #work) + footer {
   --ui: "Barlow Condensed", Arial, sans-serif;
@@ -266,13 +274,13 @@ body:has(main > :is(.casehead, .vortex-track)) :is(button, input, select, textar
   place-items: center;
 }
 .greating-logo img {
-  width: clamp(140px, 18vw, 175px);
+  width: calc(clamp(140px, 18vw, 175px) * var(--media-growth));
   height: auto;
   filter: grayscale(1) contrast(1.2) invert(1);
   mix-blend-mode: screen;
 }
 .greating-soft-logo img {
-  width: calc(clamp(140px, 18vw, 210px) * var(--detail-scale));
+  width: calc(clamp(140px, 18vw, 210px) * var(--media-scale));
   height: auto;
 }
 .case-facts {
