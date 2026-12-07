@@ -149,6 +149,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 /* Each project uses one presentation ratio for its cover, artwork and interactive frames. */
 .project-page main { --project-media-ratio: 4 / 3; }
 .project-page main:has(.editorial-pair, .vezzly-gallery) { --project-media-ratio: 3 / 2; }
+.project-page main:has(.editorial-pair) { --artwork-margin: #d0ccce; }
 .project-page main:has(.almg-details) { --project-media-ratio: 16 / 9; }
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
 .project-page :is(.editorial-pair, .gallery) { align-items: start; }
@@ -162,7 +163,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   aspect-ratio: var(--project-media-ratio);
   object-fit: contain;
   object-position: center;
-  background-color: var(--portfolio-black);
+  background-color: var(--artwork-margin, var(--portfolio-black));
 }
 .project-page .project-lead > div {
   display: grid;
