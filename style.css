@@ -53,7 +53,7 @@ header:has(+main .typehero),.typehero{background:var(--portfolio-black);color:#f
 
 .wall .art.egg-tuck{background:#080808}.wall .art.egg-tuck img{object-fit:cover;object-position:center top}
 
-.poster-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.poster-track figure{flex:0 0 100%;min-width:0;scroll-snap-align:start}.poster-track img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:transparent}.egg-media { position: relative; }
+.poster-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.poster-track figure{flex:0 0 100%;min-width:0;scroll-snap-align:start}.poster-track img{display:block;width:100%;height:100%;object-fit:contain}.egg-media { position: relative; }
 .poster-controls {
   position: absolute;
   inset: 50% 0 auto;
@@ -113,19 +113,12 @@ main:has(> .egg-project-grid) {
   font: 500 clamp(1rem, 1.9vw, 2.1rem)/1.03 var(--ui);
   letter-spacing: -.055em;
 }
-#store-design figure:has(img[src="/assets/store-exterior.webp"]){overflow:hidden}
-#store-design img[src="/assets/store-exterior.webp"]{transform:scale(1.35);transform-origin:53% 67%}
-#store-design figure:has(img[src="/assets/store-entry.webp"]) {
-  container-type: inline-size;
-  overflow: hidden;
-}
-/* Level the upper transom and threshold at every slide width. */
+/* Keep the storefront correction inside the same frame as the other slides. */
+#store-design figure:has(img[src="/assets/store-entry.webp"]) { container-type: inline-size; overflow: hidden; }
 #store-design img[src="/assets/store-entry.webp"] {
-  transform: scale(1.028) perspective(100cqw) rotateY(-2.36deg) skewY(-1.14deg);
+  transform: scale(.96) perspective(100cqw) rotateY(-2.36deg) skewY(-1.14deg);
 }
-
-main:has(> .casehead) > :is(.gallery, .editorial-pair),
-.casehead + :is(.art, .kitchen-logo, .greating-logo, .greating-soft-logo, .almg-logo, .markeat-logo, .vezzly-logo) {
+main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   width: calc(100% * var(--detail-scale));
   margin-inline: auto;
 }
@@ -135,7 +128,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair),
   --gallery-row-gap: clamp(3.5rem, 6.5vw, 6rem);
   --gallery-edge-space: clamp(1rem, 2vw, 2rem);
 }
-.project-page main > :is(.gallery, .editorial-pair, .egg-project-grid) {
+.project-page main > :is(.gallery, .editorial-pair, .egg-project-grid, .project-lead) {
   gap: var(--gallery-row-gap) var(--gallery-column-gap);
   padding-inline: clamp(.25rem, .65vw, .75rem);
 }
@@ -148,47 +141,55 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair),
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
 }
-.editorial-pair img,
-.editorial-pair ~ .gallery img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: none;
-  aspect-ratio: 3 / 2;
-  object-fit: contain;
-  background: transparent;
-}
 .editorial-pair + .gallery { margin-top: var(--gallery-row-gap); }
 @media (max-width: 600px) {
   .editorial-pair,
   .editorial-pair ~ .gallery { grid-template-columns: 1fr; }
 }
+/* Each project uses one presentation ratio for its cover, artwork and interactive frames. */
+.project-page main { --project-media-ratio: 4 / 3; }
+.project-page main:has(.editorial-pair, .vezzly-gallery) { --project-media-ratio: 3 / 2; }
+.project-page main:has(.almg-details) { --project-media-ratio: 16 / 9; }
+.project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
+.project-page :is(.editorial-pair, .gallery) { align-items: start; }
+.project-page :is(.gallery > img, .gallery > figure > img, .editorial-pair img, .guide-overview img, .almg-board img, .vezzly-photo img, .calic-social),
+.egg-discipline .poster-track figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  max-height: none;
+  aspect-ratio: var(--project-media-ratio);
+  object-fit: contain;
+  object-position: center;
+  background-color: var(--portfolio-black);
+}
+.project-page .project-lead > div {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: calc((100% - var(--gallery-column-gap)) / 2);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin-inline: auto;
+  aspect-ratio: var(--project-media-ratio);
+  background-color: var(--portfolio-black);
+}
+.project-lead > div > img { max-width: 90%; max-height: 90%; object-fit: contain; }
+.project-lead > .art > img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
+@media (max-width: 700px) { .project-page .project-lead > div { width: 100%; } }
 .kitchen-logo {
   display: grid;
   place-items: center;
-  padding: calc(clamp(48px, 7vw, 112px) * var(--detail-scale)) 0;
 }
 .kitchen-logo img {
   width: calc(clamp(148px, 20vw, 240px) * var(--detail-scale) * 1.2);
   height: auto;
 }
-.gallery.kitchen-gallery img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  height: auto;
-  max-height: none;
-  background: transparent;
-}
-#poster-design .poster-track img {
-  object-fit: contain;
-  background-color: #000;
-}
 .almg-logo {
-  min-width: min(85.8%, 341px);
   display: grid;
   place-items: center;
-  min-height: calc(clamp(200px, 30vw, 420px) * var(--detail-scale));
   background: #000;
 }
 .almg-logo img {
@@ -197,8 +198,8 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair),
   height: auto;
 }
 .vezzly-logo,
-.markeat-logo { display: grid; place-items: center; padding: calc(clamp(60px, 9vw, 128px) * var(--detail-scale)) 0; }
-.markeat-logo { background: #00853f; }
+.markeat-logo { display: grid; place-items: center; }
+.project-page .project-lead > .markeat-logo { background: #00853f; }
 .markeat-logo img { display: block; width: min(72%, calc(360px * var(--detail-scale))); height: auto; }
 .vezzly-logo img { width: min(72%, calc(300px * var(--detail-scale))); height: auto; }
 body:has(main > :is(.casehead, .vortex-track)),
@@ -215,7 +216,6 @@ body:has(main > :is(.casehead, .vortex-track)) :is(button, input, select, textar
 .greating-soft-logo {
   display: grid;
   place-items: center;
-  min-height: calc(clamp(245px, 39vw, 560px) * var(--detail-scale));
 }
 .greating-logo img {
   width: clamp(140px, 18vw, 175px);
@@ -245,45 +245,6 @@ body:has(main > :is(.casehead, .vortex-track)) :is(button, input, select, textar
 @media (max-width: 340px) {
   .case-scope dd { font-size: .8125rem; letter-spacing: -.02em; }
 }
-.greating-story + .gallery img,
-.greating-soft-story + .gallery img {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  aspect-ratio: 4 / 3;
-  background: transparent;
-}
-.vezzly-photo {
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-}
-.vezzly-gallery .vezzly-photo img {
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  object-fit: cover;
-  transform: scale(1.035);
-}
-.vezzly-photo img[src$="/vezzly-packaging-still-life.webp"] { object-position: 50% 25%; }
-.vezzly-photo img[src$="/vezzly-gift-packaging.webp"] { object-position: 45% 50%; }
-.gallery.markeat-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.gallery.markeat-gallery img { width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 3; object-fit: contain; background: transparent; }
-.markeat-gallery img[src$="/markeat-storefront-queue-detail.webp"] { object-fit: cover; object-position: 50% 75%; }
-.markeat-gallery img[src$="/markeat-patio-dining-detail.webp"] { object-fit: cover; object-position: 50% 15%; }
-.markeat-gallery img[src$="/markeat-window-lettering-detail.webp"] { object-fit: cover; object-position: 50% 5%; }
-.markeat-gallery img[src$="/markeat-sold-out.webp"] { object-fit: cover; object-position: 50% 57.5%; }
-.markeat-gallery img[src$="/markeat-shopping-bag-detail.webp"] { object-fit: cover; }
-.markeat-gallery img[src$="/markeat-tape-detail.webp"] { object-fit: cover; object-position: 50% 57%; }
-
-.casehead + .art.calic-bagel {
-  aspect-ratio: 16 / 9;
-  max-height: none;
-}
-.casehead + .art.calic-bagel img {
-  height: 100%;
-  object-fit: cover;
-}
-
 .pointer-dot {
   position: fixed;
   top: 0;
@@ -344,26 +305,6 @@ main:has(> #work) + footer {
   object-position: center;
 }
 
-.calic-bagel-story + .gallery {
-  align-items: start;
-}
-.calic-bagel-story + .gallery > figure > img,
-.calic-bagel-story + .gallery .guide-overview img {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: transparent;
-}
-.calic-bagel-story + .gallery .guide-overview img {
-  object-fit: contain;
-  background: transparent;
-}
-.calic-bagel-story + .gallery img[src$="/calic-mug.webp"] {
-  object-position: center 70%;
-}
-
 .bio > div { grid-column: -2 / -1; }
 
 .typehero h1 > span {
@@ -383,15 +324,12 @@ main:has(> #work) + footer {
 .social-posts { filter: drop-shadow(3px 6px 7px rgb(0 0 0 / 12%)); }
 .guide-overview { display: block; cursor: zoom-in; }
 .website-preview { min-width: 0; }
-#calic-website-preview .web-preview-frame {
+.web-preview-frame {
   display: grid;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--project-media-ratio);
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
-}
-#calic-website-preview .web-screen {
-  min-height: 0;
-  aspect-ratio: auto;
+  background: var(--portfolio-black);
 }
 .web-preview-controls .web-tabs { margin-right: auto; }
 .web-preview-controls .web-original {
@@ -408,36 +346,10 @@ main:has(> #work) + footer {
   outline-offset: -3px;
 }
 
-.almg-details {
-  align-items: stretch;
-  grid-auto-rows: 1fr;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.almg-details figure { min-width: 0; }
-.almg-details figure:first-child {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-}
-.almg-board, .web-screen {
-  display: block;
-  background: #000;
-}
-.almg-board {
-  position: relative;
-  cursor: zoom-in;
-}
-.almg-details .almg-board img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  object-fit: contain;
-  background: #000;
-}
+.almg-board { display: block; cursor: zoom-in; }
 .web-screen {
   display: none;
-  aspect-ratio: 1599 / 900;
+  min-height: 0;
   overflow-y: auto;
   scrollbar-width: none;
   overflow-anchor: none;
@@ -546,14 +458,14 @@ main:has(> #work) + footer {
 .website-preview :is(.web-original, .web-playback) { height: 100%; }
 .web-original { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 700px) {
-  .almg-details { grid-template-columns: minmax(0, 1fr); }
+  .project-page main > :is(.gallery, .editorial-pair) { grid-template-columns: minmax(0, 1fr); }
 }
 
 .egg-app-showcase {
   display: grid;
   grid-template-rows: minmax(0, 1fr) clamp(30px, 9%, 48px);
   place-items: center;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: var(--project-media-ratio);
   overflow: hidden;
   background-color: #000;
   background-image: radial-gradient(ellipse at 44% 49%, #202021, #111112 38%, transparent 74%);
