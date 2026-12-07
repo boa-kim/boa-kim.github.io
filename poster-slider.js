@@ -8,9 +8,11 @@ document.querySelectorAll('.egg-media:has(.poster-controls)').forEach(slider => 
     const photo = slide.querySelector('img');
     track.style.aspectRatio = photo.getAttribute('width') + ' / ' + photo.getAttribute('height');
   }
-  track.addEventListener('scroll', fitCurrentSlide, {passive:true});
-  new ResizeObserver(fitCurrentSlide).observe(track);
-  fitCurrentSlide();
+  if (slider.closest('#poster-design')) {
+    track.addEventListener('scroll', fitCurrentSlide, {passive:true});
+    new ResizeObserver(fitCurrentSlide).observe(track);
+    fitCurrentSlide();
+  }
   function move(step) {
     const target = (current() + step + count) % count;
     track.scrollTo({left: target * track.clientWidth, behavior: 'instant'});
