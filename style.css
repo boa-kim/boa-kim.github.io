@@ -127,10 +127,11 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   --gallery-column-gap: clamp(1.75rem, 4.5vw, 4.5rem);
   --gallery-row-gap: clamp(3.5rem, 6.5vw, 6rem);
   --gallery-edge-space: clamp(1rem, 2vw, 2rem);
+  --gallery-inline-pad: clamp(.25rem, .65vw, .75rem);
 }
 .project-page main > :is(.gallery, .editorial-pair, .egg-project-grid, .project-lead) {
   gap: var(--gallery-row-gap) var(--gallery-column-gap);
-  padding-inline: clamp(.25rem, .65vw, .75rem);
+  padding-inline: var(--gallery-inline-pad);
 }
 .project-page .casehead + div { margin-block: var(--gallery-edge-space); }
 .project-page .story + :is(.gallery, .editorial-pair) { padding-block-start: var(--gallery-edge-space); }
@@ -142,6 +143,10 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   align-items: start;
 }
 .editorial-pair + .gallery { margin-top: var(--gallery-row-gap); }
+.project-page main:has(> .editorial-pair) > :is(.editorial-pair, .gallery) {
+  column-gap: calc(var(--gallery-column-gap) + clamp(8px, 1vw, 16px));
+}
+.editorial-pair img, .editorial-pair ~ .gallery img { padding-inline: 6%; }
 @media (max-width: 600px) {
   .editorial-pair,
   .editorial-pair ~ .gallery { grid-template-columns: 1fr; }
@@ -151,6 +156,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .project-page main:has(.editorial-pair, .vezzly-gallery) { --project-media-ratio: 3 / 2; }
 .project-page main:has(.editorial-pair) { --artwork-margin: #d0ccce; }
 .project-page main:has(.almg-details) { --project-media-ratio: 16 / 9; }
+.project-page main:has(> .calic-bagel-story) { --project-media-ratio: 16 / 9; --artwork-margin: #383838; }
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
 .project-page :is(.editorial-pair, .gallery) { align-items: start; }
 .project-page :is(.gallery > img, .gallery > figure > img, .editorial-pair img, .guide-overview img, .almg-board img, .vezzly-photo img, .calic-social),
@@ -200,7 +206,22 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 }
 .vezzly-logo,
 .markeat-logo { display: grid; place-items: center; }
+/* Extend the green field while leaving the wordmark and its height in place. */
+.project-page main > .project-lead:has(> .markeat-logo),
 .project-page .project-lead > .markeat-logo { background: #00853f; }
+@media (max-width: 700px) {
+  .project-page main > .project-lead:has(> .markeat-logo) {
+    --band-extension: clamp(16px, 5vw, 32px);
+    width: calc(100% * var(--detail-scale) + 2 * var(--band-extension));
+    padding-inline: calc(var(--gallery-inline-pad) + var(--band-extension));
+  }
+}
+/* The original poster occupied the full project content width at 16:9. */
+.project-page main > .project-lead:has(> .art.calic-bagel) {
+  width: 100%;
+  padding-inline: 0;
+}
+.project-page .project-lead > .art.calic-bagel { width: 100%; background-color: var(--artwork-margin); }
 .markeat-logo img { display: block; width: min(72%, calc(360px * var(--detail-scale))); height: auto; }
 .vezzly-logo img { width: min(72%, calc(300px * var(--detail-scale))); height: auto; }
 body:has(main > :is(.casehead, .vortex-track)),
@@ -330,7 +351,7 @@ main:has(> #work) + footer {
   aspect-ratio: var(--project-media-ratio);
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
-  background: var(--portfolio-black);
+  background: var(--artwork-margin, var(--portfolio-black));
 }
 .web-preview-controls .web-tabs { margin-right: auto; }
 .web-preview-controls .web-original {
