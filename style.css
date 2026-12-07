@@ -15,6 +15,13 @@ body{font-family:'DM Sans',Arial,sans-serif}.wrap{max-width:none}header{height:7
 nav,.herorow,small,dt,.signoff{font-family:var(--ui);font-weight:500}
 @font-face {
   font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
   src: url("/fonts/barlow-condensed-medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
@@ -22,10 +29,14 @@ nav,.herorow,small,dt,.signoff{font-family:var(--ui);font-weight:500}
 }
 header nav, .wall .project-field, .contact-links a,
 .about-page .foot > small, .about-page .foot > a:not(.mail),
-.casehead p, .contact-details h1 em {
+.contact-details h1 em {
   font-family: "Barlow Condensed", Arial, sans-serif;
   font-weight: 500;
   font-style: normal;
+}
+.project-page .casehead p {
+  font-family: var(--ui);
+  font-weight: 400;
 }
 header nav, .wall .project-field, .contact-links a { letter-spacing: .015em; }
 header nav { font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.25; }
@@ -81,11 +92,6 @@ header:has(+main .typehero),.typehero{background:var(--portfolio-black);color:#f
 main:has(> .egg-project-grid) {
   --egg-grid-width: calc(min(100%, 1128px) * var(--detail-scale));
   --egg-column-gap: calc(clamp(20px, 3vw, 48px) * var(--detail-scale));
-  /* Each slide occupies 80% of its column, with 10% inset on either side. */
-  --egg-slide-inset: calc((var(--egg-grid-width) - var(--egg-column-gap)) / 20);
-}
-.egg-tuck-story {
-  padding-inline-end: calc((100% - var(--egg-grid-width)) / 2 + var(--egg-slide-inset));
 }
 .egg-project-grid {
   display: grid;
@@ -99,7 +105,6 @@ main:has(> .egg-project-grid) {
 @media (max-width: 700px) {
   main:has(> .egg-project-grid) {
     --egg-grid-width: calc(min(100%, 540px) * var(--detail-scale));
-    --egg-slide-inset: calc(var(--egg-grid-width) / 10);
   }
   .egg-project-grid { grid-template-columns: minmax(0, 1fr); }
 }
@@ -107,7 +112,7 @@ main:has(> .egg-project-grid) {
 
 .typehero h1 em .headline-dot{display:inline;margin:0}
 .project-page .story > h2 {
-  font: 500 clamp(2rem, 3.8vw, 4.2rem)/1.03 var(--ui);
+  font: 500 clamp(1rem, 1.9vw, 2.1rem)/1.03 var(--ui);
   letter-spacing: -.055em;
 }
 #store-design figure:has(img[src="/assets/store-exterior.webp"]){overflow:hidden}
