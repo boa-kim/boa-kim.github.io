@@ -166,7 +166,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 }
 /* Each project uses one presentation ratio for its cover, artwork and interactive frames. */
 .project-page main { --project-media-ratio: 4 / 3; }
-.project-page main:has(.editorial-pair, .vezzly-gallery) { --project-media-ratio: 3 / 2; }
+.project-page main:has(.editorial-pair) { --project-media-ratio: 3 / 2; }
 .project-page main:has(> .calic-bagel-story), .kitchen-gallery, .markeat-gallery { --artwork-margin: #383838; }
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
 .project-page :is(.editorial-pair, .gallery) { align-items: start; }
@@ -181,6 +181,11 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   object-fit: contain;
   object-position: center;
   background-color: var(--artwork-margin, var(--portfolio-black));
+}
+/* Fit the gift boxes and tin inside the frame, trimming the white right edge. */
+.project-page .vezzly-photo img[src="/assets/vezzly-gift-packaging.webp"] {
+  object-fit: cover;
+  object-position: 35% center;
 }
 /* Give the packaging photograph and the full-width illustration the same visible height. */
 .project-page main > .greating-story + .gallery {
