@@ -34,7 +34,7 @@ header nav, .wall .project-field, .contact-links a,
   font-weight: 500;
   font-style: normal;
 }
-.project-page .casehead p {
+.project-page :is(.casehead, .story) p {
   font-family: var(--ui);
   font-weight: 400;
 }
@@ -91,15 +91,13 @@ header:has(+main .typehero),.typehero{background:var(--portfolio-black);color:#f
 .story + .gallery > figure:only-child { grid-column: -2 / -1; }
 main:has(> .egg-project-grid) {
   --egg-grid-width: calc(min(100%, 1128px) * var(--detail-scale));
-  --egg-column-gap: calc(clamp(20px, 3vw, 48px) * var(--detail-scale));
 }
 .egg-project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 3rem var(--egg-column-gap);
   max-width: var(--egg-grid-width);
-  margin: 3rem auto;
+  margin: calc(3rem + var(--gallery-edge-space)) auto;
 }
 .egg-discipline { min-width: 0; }
 @media (max-width: 700px) {
@@ -131,12 +129,23 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair),
   width: calc(100% * var(--detail-scale));
   margin-inline: auto;
 }
-.gallery { column-gap: calc(35px * var(--detail-scale)); }
+/* Space complete gallery items, including slideshows and interactive previews. */
+.project-page {
+  --gallery-column-gap: clamp(1.75rem, 4.5vw, 4.5rem);
+  --gallery-row-gap: clamp(3.5rem, 6.5vw, 6rem);
+  --gallery-edge-space: clamp(1rem, 2vw, 2rem);
+}
+.project-page main > :is(.gallery, .editorial-pair, .egg-project-grid) {
+  gap: var(--gallery-row-gap) var(--gallery-column-gap);
+  padding-inline: clamp(.25rem, .65vw, .75rem);
+}
+.project-page .casehead + div { margin-block: var(--gallery-edge-space); }
+.project-page .story + :is(.gallery, .editorial-pair) { padding-block-start: var(--gallery-edge-space); }
+.project-page main > .gallery { padding-block-end: var(--gallery-edge-space); }
 .editorial-pair,
 .editorial-pair ~ .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 40px) calc(clamp(20px, 3vw, 40px) * var(--detail-scale));
   align-items: start;
 }
 .editorial-pair img,
@@ -149,7 +158,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair),
   object-fit: contain;
   background: #d0ccce;
 }
-.editorial-pair + .gallery { margin-top: clamp(20px, 3vw, 40px); }
+.editorial-pair + .gallery { margin-top: var(--gallery-row-gap); }
 @media (max-width: 600px) {
   .editorial-pair,
   .editorial-pair ~ .gallery { grid-template-columns: 1fr; }
@@ -160,7 +169,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair),
   padding: calc(clamp(48px, 7vw, 112px) * var(--detail-scale)) 0;
 }
 .kitchen-logo img {
-  width: calc(clamp(148px, 20vw, 240px) * var(--detail-scale));
+  width: calc(clamp(148px, 20vw, 240px) * var(--detail-scale) * 1.2);
   height: auto;
 }
 .gallery.kitchen-gallery img {
@@ -256,7 +265,7 @@ body:has(main > :is(.casehead, .vortex-track)) :is(button, input, select, textar
 }
 .vezzly-photo img[src$="/vezzly-packaging-still-life.webp"] { object-position: 50% 25%; }
 .vezzly-photo img[src$="/vezzly-gift-packaging.webp"] { object-position: 45% 50%; }
-.gallery.markeat-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 3vw, 36px) calc(clamp(12px, 3vw, 36px) * var(--detail-scale)); }
+.gallery.markeat-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery.markeat-gallery img { width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 3; object-fit: contain; background: #eae8e2; }
 .markeat-gallery img[src$="/markeat-storefront-queue-detail.webp"] { object-fit: cover; object-position: 50% 75%; }
 .markeat-gallery img[src$="/markeat-patio-dining-detail.webp"] { object-fit: cover; object-position: 50% 15%; }
