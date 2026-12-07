@@ -170,7 +170,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .project-page main:has(> .calic-bagel-story), .kitchen-gallery, .markeat-gallery { --artwork-margin: #383838; }
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
 .project-page :is(.editorial-pair, .gallery) { align-items: start; }
-.project-page :is(.gallery > img, .gallery > figure > img, .editorial-pair img, .guide-overview img, .almg-board img, .vezzly-photo img, .calic-social),
+.project-page :is(.gallery > img, .gallery > figure > img, .editorial-pair img, .guide-overview img, .almg-overview, .vezzly-photo img, .calic-social),
 .egg-discipline .poster-track figure {
   display: block;
   width: 100%;
@@ -182,9 +182,10 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   object-position: center;
   background-color: var(--artwork-margin, var(--portfolio-black));
 }
-/* Fit the gift boxes and tin inside the frame, trimming the white right edge. */
+/* Fill each gallery frame edge to edge with the original photograph. */
+.project-page .vezzly-gallery > figure img { object-fit: cover; }
+/* Keep both the cookie tin and the tall gift box in view. */
 .project-page .vezzly-photo img[src="/assets/vezzly-gift-packaging.webp"] {
-  object-fit: cover;
   object-position: 35% center;
 }
 /* Give the packaging photograph and the full-width illustration the same visible height. */
@@ -241,9 +242,15 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .vezzly-logo,
 .markeat-logo { display: grid; place-items: center; }
 /* Center the wide artwork within the viewport on every screen size. */
-.project-page main > .greating-story + .gallery {
+.project-page main > .greating-story + .gallery,
+.project-page main > .project-lead:has(> .art.calic-bagel) {
   width: var(--wide-media-width);
   margin-inline: calc((100% - var(--wide-media-width)) / 2);
+}
+.project-page main > .project-lead:has(> .art.calic-bagel) { padding-inline: 0; }
+.project-page .project-lead > .art.calic-bagel {
+  width: 100%;
+  aspect-ratio: 16 / 9;
 }
 /* Preserve the centered wordmark at its original display size. */
 .project-page main:has(.markeat-logo) { container-type: inline-size; }
@@ -401,7 +408,7 @@ main:has(> #work) + footer {
   outline-offset: -3px;
 }
 
-.almg-board { display: block; cursor: zoom-in; }
+.almg-board { display: block; cursor: zoom-in; --artwork-margin: #000; }
 .web-screen {
   display: none;
   min-height: 0;
