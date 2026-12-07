@@ -146,7 +146,15 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .project-page main:has(> .editorial-pair) > :is(.editorial-pair, .gallery) {
   column-gap: calc(var(--gallery-column-gap) + clamp(8px, 1vw, 16px));
 }
-.editorial-pair img, .editorial-pair ~ .gallery img { padding-inline: 6%; }
+/* The first and third pieces already have the photographed backdrop. */
+.project-page :is(.editorial-pair, .editorial-pair ~ .gallery) > figure:first-child > img {
+  object-fit: cover;
+}
+.editorial-pair > figure:nth-child(n + 2) > img,
+.editorial-pair ~ .gallery > figure:nth-child(n + 2) > img {
+  padding-inline: 6%;
+  background-image: radial-gradient(ellipse at 80% 18%, #dcdbdf, #d0ccd4 48%, #bbb9c1 85%, #b8b6bd);
+}
 @media (max-width: 600px) {
   .editorial-pair,
   .editorial-pair ~ .gallery { grid-template-columns: 1fr; }
@@ -154,7 +162,6 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 /* Each project uses one presentation ratio for its cover, artwork and interactive frames. */
 .project-page main { --project-media-ratio: 4 / 3; }
 .project-page main:has(.editorial-pair, .vezzly-gallery) { --project-media-ratio: 3 / 2; }
-.project-page main:has(.editorial-pair) { --artwork-margin: #d0ccce; }
 .project-page main:has(.almg-details) { --project-media-ratio: 16 / 9; }
 .project-page main:has(> .calic-bagel-story) { --project-media-ratio: 16 / 9; --artwork-margin: #383838; }
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
@@ -170,6 +177,24 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   object-fit: contain;
   object-position: center;
   background-color: var(--artwork-margin, var(--portfolio-black));
+}
+/* Give the packaging photograph and the full-width illustration the same visible height. */
+.project-page main > .greating-story + .gallery {
+  width: 100%;
+  grid-template-columns: minmax(0, 631fr) minmax(0, 1536fr);
+  container-type: inline-size;
+}
+.project-page .greating-story + .gallery > figure:last-child > img {
+  aspect-ratio: 2048 / 631;
+}
+@media (max-width: 700px) {
+  .project-page main > .greating-story + .gallery { grid-template-columns: minmax(0, 1fr); }
+  .greating-story + .gallery > figure:first-child { width: calc(100% * var(--detail-scale)); margin-inline: auto; }
+  .greating-story + .gallery > figure:last-child { overflow-x: auto; }
+  .project-page .greating-story + .gallery > figure:last-child > img {
+    width: calc(100cqw * var(--detail-scale) * 3 / 4 * 2048 / 631);
+    max-width: none;
+  }
 }
 .project-page .project-lead > div {
   display: grid;
