@@ -113,10 +113,12 @@ main:has(> .egg-project-grid) {
   font: 500 clamp(1rem, 1.9vw, 2.1rem)/1.03 var(--ui);
   letter-spacing: -.055em;
 }
-/* Keep the storefront correction inside the same frame as the other slides. */
+/* Make the store and merchandise photos fill the same 3:4 slide. */
+:is(#store-design, #merchandise-design) .poster-track img { object-fit: cover; }
+/* Keep the corrected storefront level and its edges outside the frame. */
 #store-design figure:has(img[src="/assets/store-entry.webp"]) { container-type: inline-size; overflow: hidden; }
 #store-design img[src="/assets/store-entry.webp"] {
-  transform: scale(.96) perspective(100cqw) rotateY(-2.36deg) skewY(-1.14deg);
+  transform: scale(1.06) perspective(100cqw) rotateY(-2.36deg) skewY(-1.14deg);
 }
 main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   width: calc(100% * var(--media-scale));
