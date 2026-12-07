@@ -163,7 +163,8 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .project-page main { --project-media-ratio: 4 / 3; }
 .project-page main:has(.editorial-pair, .vezzly-gallery) { --project-media-ratio: 3 / 2; }
 .project-page main:has(.almg-details) { --project-media-ratio: 16 / 9; }
-.project-page main:has(> .calic-bagel-story) { --project-media-ratio: 16 / 9; --artwork-margin: #383838; }
+.project-page main:has(> .calic-bagel-story) { --project-media-ratio: 16 / 9; }
+.project-page main:has(> .calic-bagel-story, > .kitchen-gallery) { --artwork-margin: #383838; }
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
 .project-page :is(.editorial-pair, .gallery) { align-items: start; }
 .project-page :is(.gallery > img, .gallery > figure > img, .editorial-pair img, .guide-overview img, .almg-board img, .vezzly-photo img, .calic-social),
@@ -206,7 +207,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   padding: 0;
   margin-inline: auto;
   aspect-ratio: var(--project-media-ratio);
-  background-color: var(--portfolio-black);
+  background-color: var(--artwork-margin, var(--portfolio-black));
 }
 .project-lead > div > img { max-width: 90%; max-height: 90%; object-fit: contain; }
 .project-lead > .art > img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
