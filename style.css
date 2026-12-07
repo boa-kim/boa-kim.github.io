@@ -90,23 +90,23 @@ header:has(+main .typehero),.typehero{background:var(--portfolio-black);color:#f
 }
 .story + .gallery > figure:only-child { grid-column: -2 / -1; }
 main:has(> .egg-project-grid) {
-  --egg-grid-width: 100%;
+  --egg-grid-width: calc(min(100%, 1128px) * var(--detail-scale));
 }
 .egg-project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   max-width: var(--egg-grid-width);
-  margin: var(--gallery-edge-space) auto;
+  margin: calc(3rem + var(--gallery-edge-space)) auto;
 }
 .egg-discipline { min-width: 0; }
 @media (max-width: 700px) {
   main:has(> .egg-project-grid) {
-    --egg-grid-width: 100%;
+    --egg-grid-width: calc(min(100%, 540px) * var(--detail-scale));
   }
   .egg-project-grid { grid-template-columns: minmax(0, 1fr); }
 }
-.egg-media{width:100%;margin-inline:auto}.egg-discipline .poster-track{align-items:flex-start;scrollbar-width:none}.egg-discipline .poster-track::-webkit-scrollbar{display:none}
+.egg-media{width:80%;margin-inline:auto}.egg-discipline .poster-track{align-items:flex-start;scrollbar-width:none}.egg-discipline .poster-track::-webkit-scrollbar{display:none}
 
 .typehero h1 em .headline-dot{display:inline;margin:0}
 .project-page .story > h2 {
@@ -124,20 +124,20 @@ main:has(> .egg-project-grid) {
   transform: scale(1.028) perspective(100cqw) rotateY(-2.36deg) skewY(-1.14deg);
 }
 
-main:has(> .casehead) > :is(.gallery, .editorial-pair) { width: 100%; margin-inline: auto; }
+main:has(> .casehead) > :is(.gallery, .editorial-pair),
 .casehead + :is(.art, .kitchen-logo, .greating-logo, .greating-soft-logo, .almg-logo, .markeat-logo, .vezzly-logo) {
   width: calc(100% * var(--detail-scale));
   margin-inline: auto;
 }
 /* Space complete gallery items, including slideshows and interactive previews. */
 .project-page {
-  --gallery-column-gap: clamp(4px, .5vw, 8px);
-  --gallery-row-gap: var(--gallery-column-gap);
-  --gallery-edge-space: var(--gallery-column-gap);
+  --gallery-column-gap: clamp(1.75rem, 4.5vw, 4.5rem);
+  --gallery-row-gap: clamp(3.5rem, 6.5vw, 6rem);
+  --gallery-edge-space: clamp(1rem, 2vw, 2rem);
 }
 .project-page main > :is(.gallery, .editorial-pair, .egg-project-grid) {
   gap: var(--gallery-row-gap) var(--gallery-column-gap);
-  padding-inline: 0;
+  padding-inline: clamp(.25rem, .65vw, .75rem);
 }
 .project-page .casehead + div { margin-block: var(--gallery-edge-space); }
 .project-page .story + :is(.gallery, .editorial-pair) { padding-block-start: var(--gallery-edge-space); }
@@ -154,7 +154,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair) { width: 100%; margin-inl
   width: 100%;
   height: auto;
   max-height: none;
-  aspect-ratio: auto;
+  aspect-ratio: 3 / 2;
   object-fit: contain;
   background: transparent;
 }
@@ -172,30 +172,15 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair) { width: 100%; margin-inl
   width: calc(clamp(148px, 20vw, 240px) * var(--detail-scale) * 1.2);
   height: auto;
 }
-.project-page main > .gallery.kitchen-gallery {
-  display: block;
-  width: 100%;
-  padding: 0;
-}
-.kitchen-photo-row {
-  display: grid;
-  grid-template-columns: var(--photo-columns);
-  align-items: start;
-}
 .gallery.kitchen-gallery img {
   width: 100%;
-  min-width: 0;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
   height: auto;
   max-height: none;
-  aspect-ratio: auto;
   background: transparent;
 }
-@media (max-width: 700px) {
-  .kitchen-photo-row { grid-template-columns: minmax(0, 1fr); }
-}
-#poster-design .poster-track { overflow-y: hidden; }
 #poster-design .poster-track img {
-  aspect-ratio: auto;
   object-fit: contain;
   background-color: #000;
 }
@@ -265,7 +250,7 @@ body:has(main > :is(.casehead, .vortex-track)) :is(button, input, select, textar
   width: 100%;
   height: auto;
   max-height: none;
-  aspect-ratio: auto;
+  aspect-ratio: 4 / 3;
   background: transparent;
 }
 .vezzly-photo {
@@ -282,7 +267,7 @@ body:has(main > :is(.casehead, .vortex-track)) :is(button, input, select, textar
 .vezzly-photo img[src$="/vezzly-packaging-still-life.webp"] { object-position: 50% 25%; }
 .vezzly-photo img[src$="/vezzly-gift-packaging.webp"] { object-position: 45% 50%; }
 .gallery.markeat-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.gallery.markeat-gallery img { width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; background: transparent; }
+.gallery.markeat-gallery img { width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 3; object-fit: contain; background: transparent; }
 .markeat-gallery img[src$="/markeat-storefront-queue-detail.webp"] { object-fit: cover; object-position: 50% 75%; }
 .markeat-gallery img[src$="/markeat-patio-dining-detail.webp"] { object-fit: cover; object-position: 50% 15%; }
 .markeat-gallery img[src$="/markeat-window-lettering-detail.webp"] { object-fit: cover; object-position: 50% 5%; }
@@ -372,7 +357,6 @@ main:has(> #work) + footer {
   background: transparent;
 }
 .calic-bagel-story + .gallery .guide-overview img {
-  aspect-ratio: auto;
   object-fit: contain;
   background: transparent;
 }
@@ -440,8 +424,6 @@ main:has(> #work) + footer {
 }
 .almg-board {
   position: relative;
-  align-self: start;
-  aspect-ratio: 1599 / 900;
   cursor: zoom-in;
 }
 .almg-details .almg-board img {
@@ -564,8 +546,7 @@ main:has(> #work) + footer {
 .website-preview :is(.web-original, .web-playback) { height: 100%; }
 .web-original { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 700px) {
-  .almg-details, .gallery.markeat-gallery { grid-template-columns: minmax(0, 1fr); }
-  .almg-details { grid-auto-rows: auto; }
+  .almg-details { grid-template-columns: minmax(0, 1fr); }
 }
 
 .egg-app-showcase {
