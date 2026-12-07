@@ -169,7 +169,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .project-page main:has(.editorial-pair, .vezzly-gallery) { --project-media-ratio: 3 / 2; }
 .project-page main:has(.almg-details) { --project-media-ratio: 16 / 9; }
 .project-page main:has(> .calic-bagel-story) { --project-media-ratio: 16 / 9; }
-.project-page main:has(> .calic-bagel-story), .kitchen-gallery { --artwork-margin: #383838; }
+.project-page main:has(> .calic-bagel-story), .kitchen-gallery, .markeat-gallery { --artwork-margin: #383838; }
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
 .project-page :is(.editorial-pair, .gallery) { align-items: start; }
 .project-page :is(.gallery > img, .gallery > figure > img, .editorial-pair img, .guide-overview img, .almg-board img, .vezzly-photo img, .calic-social),
