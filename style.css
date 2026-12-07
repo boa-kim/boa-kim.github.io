@@ -171,6 +171,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair),
   background-color: #000;
 }
 .almg-logo {
+  min-width: min(85.8%, 341px);
   display: grid;
   place-items: center;
   min-height: calc(clamp(200px, 30vw, 420px) * var(--detail-scale));
@@ -178,7 +179,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair),
 }
 .almg-logo img {
   display: block;
-  width: min(85.8%, calc(341px * var(--detail-scale)));
+  width: min(100%, 341px);
   height: auto;
 }
 .vezzly-logo,
@@ -202,7 +203,7 @@ body:has(main > :is(.casehead, .vortex-track)) :is(button, input, select, textar
   min-height: calc(clamp(245px, 39vw, 560px) * var(--detail-scale));
 }
 .greating-logo img {
-  width: calc(clamp(140px, 18vw, 175px) * var(--detail-scale));
+  width: clamp(140px, 18vw, 175px);
   height: auto;
   filter: grayscale(1) contrast(1.2) invert(1);
   mix-blend-mode: screen;
