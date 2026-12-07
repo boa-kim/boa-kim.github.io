@@ -147,7 +147,20 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   .editorial-pair ~ .gallery { grid-template-columns: 1fr; }
 }
 /* Each project uses one presentation ratio for its cover, artwork and interactive frames. */
-.project-page main { --project-media-ratio: 4 / 3; }
+.project-page main {
+  --project-media-ratio: 4 / 3;
+  --art-mat: #d9cdbb;
+}
+/* Colors are confined to the unused area around each project's artwork. */
+.project-page main:has(> .egg-tuck-story) { --art-mat: #e6c578; }
+.project-page main:has(> .editorial-design-story) { --art-mat: #9eadbf; }
+.project-page main:has(> .great-kitchen-story) { --art-mat: #c9b59d; }
+.project-page main:has(> .markeat-8-story) { --art-mat: #94b2a0; }
+.project-page main:has(> .calic-bagel-story) { --art-mat: #d3a18b; }
+.project-page main:has(> .vezzly-story) { --art-mat: #ddceb6; }
+.project-page main:has(> .greating-story) { --art-mat: #526c5b; }
+.project-page main:has(> .almg-hospitality-story) { --art-mat: #526472; }
+.project-page main:has(> .greating-soft-story) { --art-mat: #d4dfc9; }
 .project-page main:has(.editorial-pair, .vezzly-gallery) { --project-media-ratio: 3 / 2; }
 .project-page main:has(.almg-details) { --project-media-ratio: 16 / 9; }
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
@@ -162,7 +175,7 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   aspect-ratio: var(--project-media-ratio);
   object-fit: contain;
   object-position: center;
-  background-color: var(--portfolio-black);
+  background-color: var(--art-mat);
 }
 .project-page .project-lead > div {
   display: grid;
@@ -174,11 +187,12 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
   padding: 0;
   margin-inline: auto;
   aspect-ratio: var(--project-media-ratio);
-  background-color: var(--portfolio-black);
+  background-color: var(--art-mat);
 }
 .project-lead > div > img { max-width: 90%; max-height: 90%; object-fit: contain; }
 .project-lead > .art > img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
 @media (max-width: 700px) { .project-page .project-lead > div { width: 100%; } }
+.project-lead :is(.kitchen-logo, .greating-soft-logo) { color-scheme: light; }
 .kitchen-logo {
   display: grid;
   place-items: center;
@@ -190,7 +204,6 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .almg-logo {
   display: grid;
   place-items: center;
-  background: #000;
 }
 .almg-logo img {
   display: block;
@@ -329,7 +342,7 @@ main:has(> #work) + footer {
   aspect-ratio: var(--project-media-ratio);
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
-  background: var(--portfolio-black);
+  background: var(--art-mat);
 }
 .web-preview-controls .web-tabs { margin-right: auto; }
 .web-preview-controls .web-original {
