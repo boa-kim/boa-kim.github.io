@@ -3,6 +3,21 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const arrivalKey = path => 'boa-curtain-arrival:' + path;
   const onHome = location.pathname === '/';
+  const projectColors = {
+    '/egg-tuck/': '#ffc52f',
+    '/editorial-design/': '#172942',
+    '/great-kitchen/': '#008ec9',
+    '/markeat-8/': '#287a55',
+    '/calic-bagel/': '#ffa800',
+    '/vezzly/': '#35414b',
+    '/greating/': '#fcfaf8',
+    '/almg-hospitality/': '#242424',
+    '/greating-soft/': '#007c59'
+  };
+
+  function useDestinationColor(path) {
+    root.style.setProperty('--curtain-color', projectColors[path] || '');
+  }
 
   if (onHome) {
     const followOldAboutLink = () => {
@@ -18,6 +33,7 @@
     const started = Number(sessionStorage.getItem(key));
     sessionStorage.removeItem(key);
     if (started && Date.now() - started < 15000 && !reducedMotion.matches) {
+      useDestinationColor(location.pathname);
       root.dataset.homeMotion = 'reveal';
     }
   } catch {
@@ -72,6 +88,7 @@
       if (leaving) return;
       leaving = true;
       const from = activeAnimation ? getComputedStyle(curtain).transform : 'translateY(100%)';
+      useDestinationColor(link.pathname);
       root.dataset.homeMotion = 'cover';
       await slide(from, 'translateY(0)', 300, 160);
 

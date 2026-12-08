@@ -647,7 +647,7 @@ main:has(> #work) + footer {
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: #ed4238;
+  background: var(--curtain-color, #ed4238);
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   html[data-home-motion] .home-curtain { display: block; }
