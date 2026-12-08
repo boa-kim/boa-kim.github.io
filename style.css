@@ -27,6 +27,13 @@ nav,.herorow,small,dt,.signoff{font-family:var(--ui);font-weight:500}
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-medium-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
 header nav, .wall .project-field, .contact-links a,
 .about-page .foot > small, .about-page .foot > a:not(.mail),
 .contact-details h1 em {
@@ -702,7 +709,7 @@ main:has(> #work) + footer {
   font: 900 clamp(3.4rem, 7.4vw, 9rem)/1.04 var(--display);
   letter-spacing: -.067em;
 }
-.contact-details h1 em { line-height: 1; margin-inline-start: -.04em; }
+.contact-details h1 em { font-style: italic; line-height: 1; margin-inline-start: -.04em; }
 .contact-details h1 span { color: #ed4238; font-size: .6em; }
 .contact-links {
   display: flex;
