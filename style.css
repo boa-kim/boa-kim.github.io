@@ -123,8 +123,8 @@ header:has(+main .typehero),.typehero{background:var(--portfolio-black);color:#f
 #poster-design img[src="/assets/anaheim-hills-mornings.webp"] { object-position: 43% center; }
 /* Make the store and merchandise photos fill the same 3:4 slide. */
 :is(#store-design, #merchandise-design) .poster-track img { object-fit: cover; }
-#store-design figure:has(> img[src="/assets/store-exterior.webp"]) { overflow: hidden; }
-#store-design img[src="/assets/store-exterior.webp"] {
+#store-design figure:has(> img[src^="/assets/store-exterior.webp"]) { overflow: hidden; }
+#store-design img[src^="/assets/store-exterior.webp"] {
   transform: scale(1.4);
   transform-origin: 51% 57%;
 }
