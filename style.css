@@ -183,7 +183,6 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .editorial-pair > figure:nth-child(n + 2) > img,
 .editorial-pair ~ .gallery > figure:nth-child(n + 2) > img {
   padding-inline: 6%;
-  background-image: radial-gradient(ellipse at 80% 18%, #dcdbdf, #d0ccd4 48%, #bbb9c1 85%, #b8b6bd);
 }
 @media (max-width: 600px) {
   .editorial-pair,
@@ -192,7 +191,12 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 /* Each project uses one presentation ratio for its cover, artwork and interactive frames. */
 .project-page main { --project-media-ratio: 4 / 3; }
 .project-page main:has(.editorial-pair) { --project-media-ratio: 3 / 2; }
-.project-page main:has(> .calic-bagel-story), .kitchen-gallery, .markeat-gallery { --artwork-margin: #383838; }
+.project-page main:has(> .calic-bagel-story),
+.kitchen-gallery,
+.markeat-gallery,
+:is(.editorial-pair, .editorial-pair ~ .gallery) > figure:nth-child(n + 2) {
+  --artwork-margin: #383838;
+}
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
 .project-page :is(.editorial-pair, .gallery) { align-items: start; }
 .project-page :is(.gallery > img, .gallery > figure > img, .editorial-pair img, .guide-overview img, .almg-overview, .vezzly-photo img, .calic-social),
