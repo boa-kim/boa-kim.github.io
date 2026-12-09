@@ -176,13 +176,33 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .project-page main:has(> .editorial-pair) > :is(.editorial-pair, .gallery) {
   column-gap: calc(var(--gallery-column-gap) + clamp(8px, 1vw, 16px) * var(--media-growth));
 }
-/* The first and third pieces already have the photographed backdrop. */
-.project-page :is(.editorial-pair, .editorial-pair ~ .gallery) > figure:first-child > img {
-  object-fit: cover;
+/* Keep the photographed brochures and their shadows on the gallery's charcoal ground. */
+.editorial-pair > figure:first-child {
+  --brochure-mask: url("/assets/editorial-ferrari-mask.svg");
 }
-.editorial-pair > figure:nth-child(n + 2) > img,
-.editorial-pair ~ .gallery > figure:nth-child(n + 2) > img {
-  padding-inline: 6%;
+.editorial-pair ~ .gallery > figure:first-child {
+  --brochure-mask: url("/assets/editorial-maserati-mask.svg");
+}
+:is(.editorial-pair, .editorial-pair ~ .gallery) > figure:first-child {
+  position: relative;
+  overflow: hidden;
+  background: var(--artwork-margin);
+}
+:is(.editorial-pair, .editorial-pair ~ .gallery) > figure:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--brochure-mask) center / cover no-repeat;
+  filter: blur(clamp(3px, .45vw, 8px));
+  opacity: .45;
+  transform: translate(-.5%, 1%);
+  pointer-events: none;
+}
+.project-page :is(.editorial-pair, .editorial-pair ~ .gallery) > figure:first-child > img {
+  position: relative;
+  object-fit: cover;
+  -webkit-mask: var(--brochure-mask) center / cover no-repeat;
+  mask: var(--brochure-mask) center / cover no-repeat;
 }
 @media (max-width: 600px) {
   .editorial-pair,
@@ -194,7 +214,8 @@ main:has(> .casehead) > :is(.gallery, .editorial-pair, .project-lead) {
 .project-page main:has(> .calic-bagel-story),
 .kitchen-gallery,
 .markeat-gallery,
-:is(.editorial-pair, .editorial-pair ~ .gallery) > figure:nth-child(n + 2) {
+.editorial-pair,
+.editorial-pair ~ .gallery {
   --artwork-margin: #383838;
 }
 .project-page main:has(.egg-project-grid) { --project-media-ratio: 3 / 4; }
