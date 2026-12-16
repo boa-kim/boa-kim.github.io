@@ -107,6 +107,30 @@ header:has(+main .typehero),.typehero{background:var(--portfolio-black);color:#f
   margin: calc(3rem + var(--gallery-edge-space)) auto;
 }
 .egg-discipline { min-width: 0; }
+#egg-introduction {
+  grid-column: 1 / -1;
+  --project-media-ratio: 16 / 9;
+  scroll-margin-top: 5rem;
+}
+#egg-introduction .egg-media { width: min(100%, 596px); }
+#egg-introduction .poster-controls {
+  position: static;
+  transform: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+#egg-introduction output {
+  font: 500 1rem/1 var(--ui);
+  font-variant-numeric: tabular-nums;
+  color: #bbb;
+  letter-spacing: .04em;
+  min-width: 3.5em;
+  text-align: center;
+}
+#egg-introduction output span { color: white; }
+#egg-introduction .poster-track:focus-visible { outline: 1px solid white; outline-offset: 4px; }
 @media (max-width: 700px) {
   .egg-project-grid {
     --egg-grid-width: calc(min(100%, 540px) * var(--media-scale));
